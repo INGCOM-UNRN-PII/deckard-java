@@ -11,11 +11,13 @@ import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.options.Option
 import org.gradle.process.ExecOperations
+import org.gradle.work.DisableCachingByDefault
 import java.io.File
 import java.net.URI
 import javax.inject.Inject
 
 /** Base de las tareas: dónde está la práctica, el banco y el comando de deckard. */
+@DisableCachingByDefault(because = "Invoca la CLI externa de deckard y no es cacheable")
 abstract class TareaDeckard : DefaultTask() {
     @get:Internal
     abstract val practica: DirectoryProperty
@@ -78,6 +80,7 @@ abstract class TareaDeckard : DefaultTask() {
 }
 
 /** `gradle deckardAgregar --ejercicio tp8-…` (o `--guia guias/tp08.yaml`). */
+@DisableCachingByDefault(because = "Invoca la CLI externa de deckard y no es cacheable")
 abstract class DeckardAgregar : TareaDeckard() {
     @get:Input
     @get:Option(option = "ejercicio", description = "Ejercicio del banco a sumar (repetible).")
@@ -110,6 +113,7 @@ abstract class DeckardAgregar : TareaDeckard() {
 }
 
 /** `gradle deckardSincronizar [--forzar]`. */
+@DisableCachingByDefault(because = "Invoca la CLI externa de deckard y no es cacheable")
 abstract class DeckardSincronizar : TareaDeckard() {
     @get:Input
     @get:Option(option = "forzar", description = "Pisar también lo modificado en la práctica.")
@@ -129,6 +133,7 @@ abstract class DeckardSincronizar : TareaDeckard() {
 }
 
 /** `gradle deckardEstado`. */
+@DisableCachingByDefault(because = "Invoca la CLI externa de deckard y no es cacheable")
 abstract class DeckardEstado : TareaDeckard() {
     init {
         description = "Muestra los ejercicios, el commit del banco y lo que cambió de cada lado."
@@ -152,6 +157,7 @@ abstract class DeckardEstado : TareaDeckard() {
 }
 
 /** `gradle deckardVerificarContrato [--ejercicio id]`: el lint de deckard (contrato y arquitectura) sobre el banco. */
+@DisableCachingByDefault(because = "Invoca la CLI externa de deckard y no es cacheable")
 abstract class DeckardVerificarContrato : TareaDeckard() {
     @get:Input
     @get:Option(option = "ejercicio", description = "Sólo estos ejercicios (por omisión, todos los de la práctica).")
@@ -182,6 +188,7 @@ abstract class DeckardVerificarContrato : TareaDeckard() {
 }
 
 /** `gradle deckardEmpaquetar`: un `.ripkg` por ejercicio en `build/deckard/`. */
+@DisableCachingByDefault(because = "Invoca la CLI externa de deckard y no es cacheable")
 abstract class DeckardEmpaquetar : TareaDeckard() {
     @get:Internal
     abstract val salida: DirectoryProperty
@@ -209,6 +216,7 @@ abstract class DeckardEmpaquetar : TareaDeckard() {
 }
 
 /** `gradle deckardInstalar`: baja el binario de deckard (PyInstaller) para esta plataforma. */
+@DisableCachingByDefault(because = "Invoca la CLI externa de deckard y no es cacheable")
 abstract class DeckardInstalar : DefaultTask() {
     @get:Input
     abstract val version: Property<String>
